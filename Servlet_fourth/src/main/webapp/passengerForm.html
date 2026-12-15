@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Passenger Details</title>
+</head>
+<body>
+
+<center>
+    <form action="P" method="post">
+
+        <h2>Passenger Details</h2>
+
+        Passenger name =
+        <input type="text" name="name" required>
+        <br><br>
+
+        Source =
+        <input type="text" name="source" required>
+        <br><br>
+
+        Destination =
+        <input type="text" name="destination" required>
+        <br><br>
+
+        Number of tickets =
+        <input type="number" name="Number of tickets"
+               min="1" required>
+        <br><br>
+
+        Ticket Type =
+        <select name="Ticket Type" required>
+            <option value="">Select ticket type</option>
+            <option value="AC">AC</option>
+            <option value="NON_AC">NON AC</option>
+        </select>
+        <br><br>
+
+        <input type="submit" value="Book Ticket">
+
+    </form>
+</center>
+
+</body>
+</html>

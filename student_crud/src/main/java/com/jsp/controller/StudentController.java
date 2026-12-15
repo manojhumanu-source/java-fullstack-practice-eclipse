@@ -1,0 +1,102 @@
+package com.jsp.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.jsp.entity.Student;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
+
+@Controller
+public class StudentController {
+
+    @Autowired
+    private EntityManagerFactory emf;
+
+    @RequestMapping("/ins")
+    public String insert() {
+        return "reg.jsp";
+    }
+
+    @RequestMapping("/save")
+    public String save(
+            @RequestParam("name") String name,
+            @RequestParam("email") String email,
+            @RequestParam("course") String course) {
+
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction et = em.getTransaction();
+        Student student = new Student();
+        student.setName(name);
+        student.setEmail(email);
+        student.setCourse(course);
+
+        et.begin();
+        em.persist(student);
+        et.commit();
+        em.close();
+
+        return "redirect:/find";
+    }
+
+    @RequestMapping("/find")
+    public String fetch(Model model) {
+        EntityManager em = emf.createEntityManager();
+        List<Student> students = em.createQuery("from Student", Student.class).getResultList();
+        model.addAttribute("s", students);
+        em.close();
+        return "display.jsp";
+    }
+
+    @RequestMapping("/edit/{id}")
+    public String edit(@PathVariable("id") int id, Model model) {
+        EntityManager em = emf.createEntityManager();
+        Student student = em.find(Student.class, id);
+        em.close();
+        model.addAttribute("s", student);
+        return "/edit.jsp";
+    }
+
+    @RequestMapping("/update")
+    public String update(
+            @RequestParam("id") int id,
+            @RequestParam("name") String name,
+            @RequestParam("email") String email,
+            @RequestParam("course") String course) {
+
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction et = em.getTransaction();
+        et.begin();
+        Student existing = em.find(Student.class, id);
+        if (existing != null) {
+            existing.setName(name);
+            existing.setEmail(email);
+            existing.setCourse(course);
+        }
+        et.commit();
+        em.close();
+        return "redirect:/find";
+    }
+
+    @RequestMapping("/delete/{id}")
+    public String delete(@PathVariable("id") int id) {
+        EntityManager em = emf.createEntityManager();
+        EntityTransaction et = em.getTransaction();
+        et.begin();
+        Student student = em.find(Student.class, id);
+        if (student != null) {
+            em.remove(student);
+        }
+        et.commit();
+        em.close();
+        return "redirect:/find";
+    }
+}

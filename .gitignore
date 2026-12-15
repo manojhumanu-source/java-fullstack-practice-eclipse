@@ -1,0 +1,15 @@
+.metadata/
+.recommenders/
+RemoteSystemsTempFiles/
+Servers/
+*.tmp
+*.bak
+*.swp
+bin/
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+Thumbs.db
